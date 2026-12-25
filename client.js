@@ -32,6 +32,7 @@
   var LOCAL_GIT_BOARD_CHANNEL = '/local-git-board'
   var LOCAL_GIT_BOARD_PANEL_ID = '@dsh-local/view-c2a24130-5b33-4b7a-b593-a69ffa893d44:local-git-board'
   var LOCAL_GIT_BOARD_FILTER_EVENT = 'dsh-local-git-board:filter'
+  var LOCAL_GIT_BOARD_ROOT_EVENT = 'dsh-local-git-board:root-changed'
 
   // Official 国务院办公厅 holiday arrangements for 2025–2027 (Beijing dates).
   // Weekend dates listed in MAKEUP_WORKDAYS are official working days (调休上班).
@@ -1039,9 +1040,11 @@ html[data-platform='darwin'] .nb-header { padding-top: calc(24px + var(--dsh-fra
           }
           refresh()
           window.addEventListener('focus', refresh)
+          window.addEventListener(LOCAL_GIT_BOARD_ROOT_EVENT, refresh)
           return function () {
             aliveRef.current = false
             window.removeEventListener('focus', refresh)
+            window.removeEventListener(LOCAL_GIT_BOARD_ROOT_EVENT, refresh)
             controller.abort()
           }
         }, [connection])

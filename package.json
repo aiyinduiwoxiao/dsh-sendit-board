@@ -13,6 +13,7 @@
     "url": "https://github.com/aiyinduiwoxiao/dsh-sendit-board/issues"
   },
   "license": "AGPL-3.0-or-later",
+  "author": "刘俊彦（字镇朴）",
   "engines": {
     "dsh": "^0.3.0-rc.4"
   },
