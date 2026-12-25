@@ -6,11 +6,11 @@
   "description": "Session board: one column per workspace with saved composer drafts and pending annotations, Host notes_board persistence, peak-hour send confirmation, and activity-colored session cards.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/aiyinduiwoxiao/dsh-dashboard.git"
+    "url": "https://github.com/aiyinduiwoxiao/dsh-session-board.git"
   },
-  "homepage": "https://github.com/aiyinduiwoxiao/dsh-dashboard",
+  "homepage": "https://github.com/aiyinduiwoxiao/dsh-session-board",
   "bugs": {
-    "url": "https://github.com/aiyinduiwoxiao/dsh-dashboard/issues"
+    "url": "https://github.com/aiyinduiwoxiao/dsh-session-board/issues"
   },
   "license": "AGPL-3.0-or-later",
   "engines": {
