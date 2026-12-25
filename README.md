@@ -4,9 +4,9 @@
 版权所有 (C) 2026 刘俊彦（字镇朴）  
 软件许可：AGPL-3.0-or-later（全文见 `LICENSE`）；文档文字许可：CC BY-SA 4.0。
 
-名称说明：本仓库从 `dsh-dashboard` 改名为 `dsh-session-board`，改用英文直译名 `session board`，是选择了流量可能相对更大的打法。
+名称说明：本仓库从 `dsh-dashboard` 改名为 `dsh-sendit-board`。`sendit` 出自 xQc 的梗「Send it!」，还双关 retard，总共三关；这是选择了流量可能相对更大的打法。视频链接：待补。
 
-仓库：<https://gitee.com/ljyzp/dsh-session-board> · <https://github.com/aiyinduiwoxiao/dsh-session-board>
+仓库：<https://gitee.com/ljyzp/dsh-sendit-board> · <https://github.com/aiyinduiwoxiao/dsh-sendit-board>
 
 在左侧栏点击「会话看板」，打开按工作区组织的全局面板；每个已打开会话的输入框右侧、靠近发送按钮的位置会出现「保存 N」入口，点开后才显示该会话的保存内容。旧的「碎片笔记投递台」保持原样；默认左侧栏的时间色点、工作区标题颜色和分隔线由独立的「左侧栏增强」插件负责，本插件不注册这些侧栏装饰。
 
@@ -15,10 +15,10 @@
 尚未发布到 npm。在 DSH Web 左侧打开「插件」→「添加插件」，填入：
 
 ```sh
-git+https://gitee.com/ljyzp/dsh-session-board.git#main
+git+https://gitee.com/ljyzp/dsh-sendit-board.git#main
 ```
 
-GitHub 镜像：`git+https://github.com/aiyinduiwoxiao/dsh-session-board.git#main`。安装后启用并刷新页面。
+GitHub 镜像：`git+https://github.com/aiyinduiwoxiao/dsh-sendit-board.git#main`。安装后启用并刷新页面。
 
 ## 使用
 
