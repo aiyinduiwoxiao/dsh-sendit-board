@@ -4,7 +4,7 @@
 版权所有 (C) 2026 刘俊彦（字镇朴）  
 软件许可：AGPL-3.0-or-later（全文见 `LICENSE`）；文档文字许可：CC BY-SA 4.0。
 
-名称说明：本仓库从 `dsh-dashboard` 改名为 `dsh-session-board`，再改名为 `dsh-sendit-board`。`sendit` 出自 xQc 的梗「Send it！」，还双关 retard，总共三关；这是选择了流量可能相对更大的打法。视频链接：待补。
+名称说明：本仓库从 `dsh-dashboard` 改名为 `dsh-session-board`，再改名为 `dsh-sendit-board`。`sendit` 出自 xQc 的梗「Send it！」，还双关 retard，总共三关；它也与 Git看板仓库名 `dsh-git-board` 中的 `git` 对应。`Save it` 双关「保存内容」和「省钱」。这是选择了流量可能相对更大的打法。视频链接：待补。
 
 仓库：<https://gitee.com/ljyzp/dsh-sendit-board> · <https://github.com/aiyinduiwoxiao/dsh-sendit-board>
 
