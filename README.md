@@ -4,7 +4,7 @@
 版权所有 (C) 2026 刘俊彦（字镇朴）  
 软件许可：AGPL-3.0-or-later（全文见 `LICENSE`）；文档文字许可：CC BY-SA 4.0。
 
-名称说明：本仓库从 `dsh-dashboard` 改名为 `dsh-sendit-board`。`sendit` 出自 xQc 的梗「Send it!」，还双关 retard，总共三关；这是选择了流量可能相对更大的打法。视频链接：待补。
+名称说明：本仓库从 `dsh-dashboard` 改名为 `dsh-session-board`，再改名为 `dsh-sendit-board`。`sendit` 出自 xQc 的梗「Send it！」，还双关 retard，总共三关；这是选择了流量可能相对更大的打法。视频链接：待补。
 
 仓库：<https://gitee.com/ljyzp/dsh-sendit-board> · <https://github.com/aiyinduiwoxiao/dsh-sendit-board>
 
@@ -12,11 +12,11 @@
 
 ## 使用场景
 
-- **省钱**：DeepSeek API 峰时较贵，你可以先把输入框内容、批注等保存下来，等空闲时段再发送。
+- **省钱**：DeepSeek API 峰时较贵，你可以先把输入框内容、批注等保存下来，等谷时再发送。
 - **先想后发**：你需要先看一段时间、想清楚了再处理时，先把内容存下来，不用急着当场发送。
 - **理清依赖**：输入内容之间、不同会话的处理之间可能有先后或依赖关系；看板按工作区、会话集中列出保存内容，方便你对照各处内容、理清关系后再安排处理顺序。
 
-该插件首先帮你 **Save it**，然后在你需要时，可在看板 **Send it**。
+该插件首先帮你 **Save it**，然后在你需要时，可在看板 **Send it！**。
 
 ## 安装
 
