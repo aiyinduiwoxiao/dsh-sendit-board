@@ -1,0 +1,14 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="session-board-column" x1="5" y1="8" x2="31" y2="28" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#72B7F2" />
+      <stop offset="1" stop-color="#3F5FD8" />
+    </linearGradient>
+  </defs>
+  <rect x="5" y="8" width="7" height="20" rx="2.5" fill="url(#session-board-column)" />
+  <rect x="14.5" y="8" width="7" height="14" rx="2.5" fill="url(#session-board-column)" fill-opacity="0.82" />
+  <rect x="24" y="8" width="7" height="18" rx="2.5" fill="url(#session-board-column)" fill-opacity="0.9" />
+  <circle cx="8.5" cy="31.5" r="1.7" fill="#35B37E" />
+  <circle cx="18" cy="31.5" r="1.7" fill="#E8A23A" />
+  <circle cx="27.5" cy="31.5" r="1.7" fill="#3F7FE0" />
+</svg>

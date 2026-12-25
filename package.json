@@ -1,0 +1,54 @@
+{
+  "name": "@dsh-local/view-c8b18e08-ac11-4ac3-a26e-f72d546fcd30",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Session board: one column per workspace with saved composer drafts and pending annotations, Host notes_board persistence, peak-hour send confirmation, and activity-colored session cards.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aiyinduiwoxiao/dsh-dashboard.git"
+  },
+  "homepage": "https://github.com/aiyinduiwoxiao/dsh-dashboard",
+  "bugs": {
+    "url": "https://github.com/aiyinduiwoxiao/dsh-dashboard/issues"
+  },
+  "license": "AGPL-3.0-or-later",
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-api-workspace-controller",
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}
