@@ -580,6 +580,13 @@
           delete seenLocal[id]
         })
         if (suppressionsChanged) writeSuppressionMap(suppressions)
+        // 旧版本从看板「移除」只抑制再次导入，没有清掉源批注/草稿；新语义下
+        // 移除会同步清源，这里顺便把仍与抑制指纹匹配的旧源清理掉。
+        Object.keys(suppressions).forEach(function (id) {
+          var localEntry = localById[id]
+          if (!localEntry || suppressions[id] !== contentKey(localEntry)) return
+          clearSource(localEntry, localEntry.sessionId)
+        })
         Object.keys(suppressions).forEach(function (id) {
           if (host[id] && suppressions[id] === contentKey(host[id])) queueDelete(id)
         })
@@ -686,7 +693,30 @@
       document.removeEventListener('visibilitychange', onVisibility)
     }
 
-    function clearSourceAfterSend(entry, sessionId) {
+    /** 清掉与保存项匹配的源草稿（后台会话也能清 localStorage）。 */
+    function clearStoredDraft(sessionId, expectedText) {
+      if (typeof localStorage === 'undefined') return false
+      try {
+        var key = DRAFT_KEY_PREFIX + sessionId
+        var raw = localStorage.getItem(key)
+        if (raw === null) return false
+        var stored = JSON.parse(raw)
+        if (!stored || typeof stored !== 'object' || Array.isArray(stored)) return false
+        var draft = stored.draft
+        var text = typeof draft === 'string'
+          ? draft
+          : (draft && typeof draft === 'object' && typeof draft.text === 'string' ? draft.text : null)
+        if (text !== expectedText) return false
+        if (typeof draft === 'string') stored.draft = ''
+        else stored.draft = { text: '', references: [] }
+        localStorage.setItem(key, JSON.stringify(stored))
+        return true
+      } catch (_error) {
+        return false
+      }
+    }
+
+    function clearSource(entry, sessionId) {
       if (!entry) return
       if (entry.kind === 'annotation') {
         if (!entry.annotation || typeof entry.annotation.id !== 'string' || entry.annotation.id === '') return
@@ -699,32 +729,28 @@
         return
       }
       if (entry.kind !== 'draft') return
-      if (!conversation || !conversation.input) return
-      if (String(entry.text || '') === '') return
-      var scoped
-      try { scoped = sessions.scope(sessionId) } catch (_error) { scoped = undefined }
-      if (!scoped) return
-      var input
-      try { input = conversation.input.for(scoped) } catch (_error) { return }
-      var snapshot
-      try { snapshot = input.state.getSnapshot() } catch (_error) { return }
-      if (!snapshot || String(snapshot.draft || '') !== String(entry.text)) return
-      if (Array.isArray(snapshot.attachmentIds) && snapshot.attachmentIds.length > 0) return
-      try { input.setDraft('') } catch (_error) { return }
-      // A background session has no mounted composer to persist the write, and
-      // the retained input shell cannot be reached once released; clear its
-      // saved draft as well so reopening it does not restore the sent text.
-      try {
-        var key = DRAFT_KEY_PREFIX + sessionId
-        var raw = localStorage.getItem(key)
-        if (raw !== null) {
-          var stored = JSON.parse(raw)
-          if (stored && typeof stored === 'object' && !Array.isArray(stored)) {
-            stored.draft = ''
-            localStorage.setItem(key, JSON.stringify(stored))
+      var expected = String(entry.text || '')
+      if (expected === '') return
+      if (conversation && conversation.input) {
+        var scoped
+        try { scoped = sessions.scope(sessionId) } catch (_error) { scoped = undefined }
+        if (scoped) {
+          var input
+          try { input = conversation.input.for(scoped) } catch (_error) { input = undefined }
+          var snapshot
+          if (input && input.state) {
+            try { snapshot = input.state.getSnapshot() } catch (_error) { snapshot = undefined }
+          }
+          if (snapshot) {
+            if (String(snapshot.draft || '') !== expected) return
+            if (Array.isArray(snapshot.attachmentIds) && snapshot.attachmentIds.length > 0) return
+            try { input.setDraft('') } catch (_error) { /* continue with storage fallback */ }
           }
         }
-      } catch (_error) { /* storage unavailable */ }
+      }
+      // A background session has no mounted composer to persist the write; clear
+      // its stored draft directly so reopening it does not restore the sent text.
+      clearStoredDraft(sessionId, expected)
     }
 
     async function sendToTarget(target, text, entry) {
@@ -737,7 +763,7 @@
         sessionId = target.id
       }
       await promptSession(sessions, sessionId, text, entry
-        ? function () { clearSourceAfterSend(entry, sessionId) }
+        ? function () { clearSource(entry, sessionId) }
         : undefined)
       return { sessionId: sessionId, created: created }
     }
@@ -758,6 +784,12 @@
       }
     }
 
+    function removeEntry(entry) {
+      if (!entry) return Promise.resolve()
+      clearSource(entry, entry.sessionId)
+      return markSent(entry)
+    }
+
     var store = {
       subscribe: function (listener) {
         listeners.push(listener)
@@ -769,7 +801,7 @@
       getSnapshot: function () { return state },
     }
 
-    return { store: store, start: start, stop: stop, sendToTarget: sendToTarget, markSent: markSent }
+    return { store: store, start: start, stop: stop, sendToTarget: sendToTarget, markSent: markSent, removeEntry: removeEntry }
   }
 
   window.__ModuleLoader__.load({
@@ -814,6 +846,7 @@
         'mode.yes': '对',
         'send.label': '发送',
         'remove.label': '移除',
+        'remove.hint': '从看板移除，并清除未改动的源草稿或待发送批注',
         'send.sending': '发送中…',
         'send.sentTo': '已发送到「{session}」',
         'send.sentNew': '已在新会话中发送（{workspace}）',
@@ -877,6 +910,7 @@
         'mode.yes': 'Yes',
         'send.label': 'Send',
         'remove.label': 'Remove',
+        'remove.hint': 'Remove from the board and clear the unchanged source draft or pending annotation',
         'send.sending': 'Sending…',
         'send.sentTo': 'Sent to "{session}"',
         'send.sentNew': 'Sent in a new session ({workspace})',
@@ -1313,6 +1347,7 @@ html[data-platform='darwin'] .nb-header { padding-top: calc(24px + var(--dsh-fra
             h('button', {
               type: 'button',
               className: 'nb-link',
+              title: t('remove.hint'),
               disabled: props.disabled || busy,
               onClick: props.onRemove,
             }, t('remove.label')),
@@ -1500,7 +1535,7 @@ html[data-platform='darwin'] .nb-header { padding-top: calc(24px + var(--dsh-fra
 
         function removeEntry(entry) {
           if (bulkBusy || bulkRunRef.current || inFlightRef.current[entry.id]) return
-          controller.markSent(entry)
+          controller.removeEntry(entry)
         }
 
         function requestBulkSend(list) {
@@ -1635,6 +1670,7 @@ html[data-platform='darwin'] .nb-header { padding-top: calc(24px + var(--dsh-fra
             h('button', {
               type: 'button',
               className: 'nb-link',
+              title: t('remove.hint'),
               disabled: props.disabled || busy,
               onClick: props.onRemove,
             }, t('remove.label')),
@@ -1804,7 +1840,7 @@ html[data-platform='darwin'] .nb-header { padding-top: calc(24px + var(--dsh-fra
 
         function removeEntry(entry) {
           if (bulkBusy || bulkRunRef.current || inFlightRef.current[entry.id]) return
-          controller.markSent(entry)
+          controller.removeEntry(entry)
         }
 
         function requestBulkSend(list) {
